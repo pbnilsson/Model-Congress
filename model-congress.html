@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Model Congress — Win by agreement</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+.mc-root {
+  --parchment: #F4EFE3;
+  --paper: #FCFAF3;
+  --ink: #1C2B45;
+  --ink-soft: #44506A;
+  --brass: #96712A;
+  --crimson: #8C2F39;
+  --rule: #D8D0BC;
+  --pass: #3D6B4F;
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 100vh;
+  font-family: 'Public Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.mc-root * { box-sizing: border-box; }
+.mc-mono { font-family: 'IBM Plex Mono', monospace; }
+.mc-strong { font-weight: 700; }
+
+/* ---- hero ---- */
+.mc-hero { position: relative; min-height: 380px; display:flex; align-items:flex-end; overflow:hidden; background: var(--ink); }
+.mc-hero-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter: grayscale(0.55) sepia(0.18) contrast(1.02) brightness(0.9); }
+.mc-dome { position:absolute; inset:auto 0 0 0; width:100%; height:90%; --ink:#E9E2CF; opacity:.5; }
+.mc-hero-scrim { position:absolute; inset:0; background: linear-gradient(to top, rgba(18,26,43,.94) 0%, rgba(18,26,43,.55) 45%, rgba(18,26,43,.25) 100%); }
+.mc-hero-content { position:relative; padding: 56px 24px 44px; max-width: 880px; margin: 0 auto; width:100%; color:#F2EDDD; }
+.mc-eyebrow { font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:#C9A95C; font-weight:600; margin-bottom:10px; }
+.mc-wordmark { font-family:'Libre Caslon Text', serif; font-weight:700; font-size: clamp(40px, 7vw, 68px); line-height:1.02; margin:0 0 14px; letter-spacing:.01em; }
+.mc-thesis { font-size: clamp(15px, 2.2vw, 18px); max-width: 620px; margin:0 0 22px; color:#E4DDC8; }
+.mc-thesis em { font-style: italic; color:#fff; }
+.mc-hero-cta { display:flex; gap:12px; flex-wrap:wrap; }
+
+/* ---- layout ---- */
+.mc-main { max-width: 880px; margin: 0 auto; padding: 28px 20px 80px; }
+.mc-narrow { max-width: 640px; }
+.mc-h2 { font-family:'Libre Caslon Text', serif; font-size:30px; margin: 6px 0 8px; }
+.mc-lede { color: var(--ink-soft); margin: 0 0 20px; }
+.mc-back { background:none; border:none; color:var(--ink-soft); cursor:pointer; padding:0; margin: 10px 0 4px; font:inherit; }
+.mc-back:hover { color: var(--ink); }
+.mc-row { display:flex; gap:10px; flex-wrap:wrap; }
+.mc-credit { margin-top: 40px; font-size: 12px; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 14px; }
+
+/* ---- buttons ---- */
+.mc-btn { font: 600 14px 'Public Sans', sans-serif; padding: 11px 20px; border-radius: 3px; cursor:pointer; border:1.5px solid transparent; transition: all .12s ease; }
+.mc-btn:disabled { opacity:.45; cursor:not-allowed; }
+.mc-btn-primary { background: var(--ink); color:#F4EFE3; }
+.mc-btn-primary:not(:disabled):hover { background:#2A3D60; }
+.mc-btn-outline { background:transparent; color:var(--ink); border-color: var(--ink); }
+.mc-btn-outline:not(:disabled):hover { background: rgba(28,43,69,.07); }
+.mc-btn-outline-light { background:transparent; color:#F2EDDD; border-color:#F2EDDD; }
+.mc-btn-outline-light:hover { background: rgba(255,255,255,.12); }
+.mc-btn-danger { background: var(--crimson); color:#FBF4ED; }
+.mc-btn-muted { background:#E5DFCF; color: var(--ink); }
+.mc-btn:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ---- forms ---- */
+.mc-field { display:block; margin: 0 0 18px; }
+.mc-field-label { display:block; font-size:11px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px; }
+.mc-field-hint { display:block; font-size:12.5px; color:var(--ink-soft); margin-top:5px; }
+.mc-input { width:100%; font:inherit; padding: 10px 12px; border:1.5px solid var(--rule); border-radius:3px; background: var(--paper); color: var(--ink); }
+.mc-input:focus { outline:none; border-color: var(--brass); }
+.mc-error { background:#F3E2E0; border:1px solid #D8ABA6; color:#6E2A24; padding:10px 14px; border-radius:3px; margin: 0 0 16px; font-size:14px; }
+
+/* ---- chamber bar & tabs ---- */
+.mc-chamberbar { background: var(--ink); color:#F2EDDD; display:flex; justify-content:space-between; align-items:center; gap:12px; padding: 12px 20px; flex-wrap:wrap; }
+.mc-chamberbar-left { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+.mc-chamber-word { font-family:'Libre Caslon Text', serif; font-weight:700; font-size:19px; }
+.mc-chamber-code { font-size:12px; letter-spacing:.12em; color:#C9A95C; }
+.mc-chamberbar-right { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+.mc-leave { background:none; border:1px solid rgba(242,237,221,.4); color:#F2EDDD; border-radius:3px; padding:5px 12px; cursor:pointer; font:600 12px 'Public Sans',sans-serif; }
+.mc-leave:hover { background: rgba(255,255,255,.1); }
+.mc-yea-meter { display:flex; align-items:center; gap:8px; }
+.mc-yea-pips { display:flex; gap:3px; }
+.mc-yea-pips i { width:9px; height:9px; border-radius:50%; border:1px solid #C9A95C; display:inline-block; }
+.mc-yea-pips i.lit { background:#C9A95C; }
+.mc-yea-count { font-size:12px; color:#C9A95C; }
+.mc-tabs { background: var(--paper); border-bottom: 1.5px solid var(--rule); display:flex; gap:2px; padding: 0 20px; overflow-x:auto; }
+.mc-tab { background:none; border:none; border-bottom: 3px solid transparent; padding: 13px 16px 11px; font: 600 13.5px 'Public Sans', sans-serif; color: var(--ink-soft); cursor:pointer; white-space:nowrap; }
+.mc-tab.on { color: var(--ink); border-bottom-color: var(--brass); }
+.mc-tab:hover { color: var(--ink); }
+
+/* ---- state cards ---- */
+.mc-state-chip { display:inline-flex; align-items:center; justify-content:center; min-width:30px; padding:2px 6px; border:1.5px solid var(--brass); color:var(--brass); border-radius:2px; font: 600 11.5px 'IBM Plex Mono', monospace; letter-spacing:.05em; margin-right:4px; background: var(--paper); }
+.mc-state-card { background: var(--paper); border:1.5px solid var(--rule); border-left: 4px solid var(--brass); border-radius:3px; padding: 14px 16px; margin: 0 0 18px; }
+.mc-state-head { display:flex; gap:14px; align-items:center; margin-bottom:10px; }
+.mc-state-abbr { font: 700 26px 'Libre Caslon Text', serif; color: var(--brass); }
+.mc-state-name { font-weight:700; font-size:16px; }
+.mc-state-meta { font-size:12.5px; color: var(--ink-soft); }
+.mc-state-row { display:flex; gap:10px; font-size:13.5px; padding:3px 0; }
+.mc-state-row span { min-width:74px; font-size:10.5px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); padding-top:2px; }
+.mc-state-row em { font-style:normal; }
+.mc-mystate { margin-bottom: 4px; }
+
+/* ---- bill documents (the signature) ---- */
+.mc-bill { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 2px; padding: 22px 24px 16px; margin: 0 0 22px; box-shadow: 0 1px 0 rgba(28,43,69,.06), 0 3px 10px rgba(28,43,69,.05); position:relative; }
+.mc-bill::before { content:""; position:absolute; top:0; left:0; right:0; height:5px; background: linear-gradient(to right, var(--brass), #C9A95C); opacity:.85; }
+.mc-bill-closed { opacity:.92; }
+.mc-bill-head { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 12px; }
+.mc-bill-number { font: 500 11px 'IBM Plex Mono', monospace; letter-spacing:.16em; color: var(--brass); margin-bottom: 6px; }
+.mc-bill-title { font-family:'Libre Caslon Text', serif; font-size: 22px; font-weight:700; margin:0 0 6px; line-height:1.2; }
+.mc-bill-enact { font-family:'Libre Caslon Text', serif; font-style: italic; font-size: 13px; color: var(--ink-soft); }
+.mc-bill-headright { display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+.mc-bill-mult { font: 700 18px 'Libre Caslon Text', serif; color: var(--crimson); }
+.mc-bill-meta { display:flex; flex-wrap:wrap; gap: 6px 22px; font-size: 13px; color: var(--ink-soft); margin-bottom: 14px; align-items:center; }
+.mc-bill-section { margin: 0 0 12px; }
+.mc-bill-sec-label { font: 700 11px 'Public Sans', sans-serif; letter-spacing:.16em; text-transform:uppercase; color: var(--brass); margin-bottom: 3px; }
+.mc-bill-section p { margin: 0; font-size: 14.5px; }
+.mc-bill-actions { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; display:flex; align-items:center; gap: 12px; flex-wrap:wrap; min-height: 24px; }
+.mc-note { font-size: 12.5px; color: var(--ink-soft); font-style: italic; }
+.mc-votebar { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+
+/* ---- tags & results ---- */
+.mc-tag { font: 700 10.5px 'Public Sans', sans-serif; letter-spacing:.14em; padding: 4px 9px; border-radius: 2px; white-space:nowrap; }
+.mc-tag-floor { background:#EAE3D0; color: var(--ink); }
+.mc-tag-voting { background: var(--brass); color: #FBF7EA; }
+.mc-tag-passed { background: var(--pass); color:#EFF6F0; }
+.mc-tag-failed { background: var(--crimson); color:#FBF1ED; }
+.mc-result { display:flex; gap:14px; align-items:center; padding: 14px; border-radius:3px; margin-top: 6px; }
+.mc-result-pass { background: #ECF2EB; border: 1px solid #C4D6C5; }
+.mc-result-fail { background: #F4E9E5; border: 1px solid #DDC0B8; }
+.mc-result-line { font-size: 14px; }
+.mc-result-math { font: 400 12.5px 'IBM Plex Mono', monospace; color: var(--ink-soft); margin-top: 4px; }
+
+/* ---- panels, tables, roster ---- */
+.mc-panel { background: var(--paper); border:1.5px solid var(--rule); border-radius:3px; padding: 20px 22px; }
+.mc-panel-title { font-family:'Libre Caslon Text', serif; font-size: 20px; margin: 0 0 12px; }
+.mc-table { width:100%; border-collapse: collapse; font-size: 13.5px; }
+.mc-table th { text-align:left; font: 700 10.5px 'Public Sans',sans-serif; letter-spacing:.12em; text-transform:uppercase; color: var(--ink-soft); border-bottom: 1.5px solid var(--rule); padding: 8px 10px 6px 0; }
+.mc-table td { border-bottom: 1px solid var(--rule); padding: 9px 10px 9px 0; vertical-align: middle; }
+.mc-empty { color: var(--ink-soft); font-style: italic; }
+.mc-roster { display:flex; flex-direction:column; }
+.mc-roster-item { display:flex; align-items:center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.mc-roster-item:last-child { border-bottom:none; }
+.mc-roster-name { font-weight: 600; }
+.mc-roster-state { font-size: 12.5px; color: var(--ink-soft); }
+.mc-roster-yeas { margin-left:auto; font-size: 12px; color: var(--brass); }
+.mc-empty-floor { text-align:center; padding: 48px 20px; color: var(--ink-soft); }
+.mc-empty-floor p { max-width: 440px; margin: 14px auto 0; }
+
+/* ---- rules ---- */
+.mc-rules { display:grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; margin-top: 28px; }
+.mc-rule { border-top: 2.5px solid var(--ink); padding-top: 14px; }
+.mc-rule-sec { font-family: 'Libre Caslon Text', serif; font-size: 26px; color: var(--brass); margin-bottom: 4px; }
+.mc-rule h4 { margin: 0 0 6px; font-size: 16px; }
+.mc-rule p { margin: 0; font-size: 13.5px; color: var(--ink-soft); }
+
+@media (prefers-reduced-motion: reduce) { .mc-root * { transition: none !important; } }
+@media (max-width: 560px) {
+  .mc-bill-head { flex-direction: column; }
+  .mc-bill-headright { flex-direction: row; align-items:center; }
+  .mc-table th:nth-child(4), .mc-table td:nth-child(4),
+  .mc-table th:nth-child(5), .mc-table td:nth-child(5),
+  .mc-table th:nth-child(6), .mc-table td:nth-child(6) { display:none; }
+}
+
+.mc-modenote { background:#EFE8D6; border:1px solid #D8CCA8; color:#5C4F23; padding:10px 14px; border-radius:3px; margin:0 0 18px; font-size:13px; }
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"></script>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useRef, useCallback } = React;
+
+
+/* ============================================================
+   MODEL CONGRESS — Win by agreement.
+   A cooperative-competitive legislative simulation.
+   Design: parchment & federal ink, enrolled-bill documents,
+   Libre Caslon Text + Public Sans + IBM Plex Mono.
+   ============================================================ */
+
+const CAPITOL_IMG =
+  "https://upload.wikimedia.org/wikipedia/commons/a/a3/United_States_Capitol_west_front_edit2.jpg";
+
+/* ---------- Storage adapter ----------
+   shared : Claude artifact storage (everyone with the code sees the same session)
+   device : localStorage (plain hosted file — this browser only)
+   memory : nothing persists past a refresh                                    */
+const STORAGE_MODE = (typeof window !== "undefined" && window.storage && typeof window.storage.get === "function")
+  ? "shared"
+  : (() => { try { localStorage.setItem("__mc_t", "1"); localStorage.removeItem("__mc_t"); return "device"; } catch (e) { return "memory"; } })();
+
+const memStore = {};
+const store = STORAGE_MODE === "shared" ? window.storage : {
+  async get(key) {
+    const v = STORAGE_MODE === "device" ? localStorage.getItem(key) : (key in memStore ? memStore[key] : null);
+    return v === null || v === undefined ? null : { key, value: v };
+  },
+  async set(key, value) {
+    if (STORAGE_MODE === "device") localStorage.setItem(key, value);
+    else memStore[key] = value;
+    return { key, value };
+  },
+};
+
+const STORAGE_NOTE =
+  STORAGE_MODE === "shared"
+    ? "Session data is shared with everyone who has your session code."
+    : STORAGE_MODE === "device"
+    ? "Single-device mode: sessions are saved in this browser only, so the whole class plays from this screen (projector or pass-the-device). For every student on their own device, run this app inside Claude or host it with a shared backend."
+    : "No storage detected: this session will be lost if the page is refreshed.";
+
+const ModeNote = () => (STORAGE_MODE === "shared" ? null : <div className="mc-modenote">{STORAGE_NOTE}</div>);
+
+/* ---------- The Fifty States ---------- */
+/* a: abbr, n: name, r: region, p: population tier, ind: industries, pri: priorities */
+const STATES = [
+  { a: "AL", n: "Alabama", r: "South", p: "M", ind: ["Aerospace", "Auto manufacturing"], pri: ["Rural broadband", "Workforce training"] },
+  { a: "AK", n: "Alaska", r: "West", p: "S", ind: ["Oil & gas", "Fisheries"], pri: ["Energy royalties", "Remote infrastructure"] },
+  { a: "AZ", n: "Arizona", r: "West", p: "M", ind: ["Semiconductors", "Tourism"], pri: ["Water rights", "Border communities"] },
+  { a: "AR", n: "Arkansas", r: "South", p: "M", ind: ["Agriculture", "Retail logistics"], pri: ["Farm supports", "Rural healthcare"] },
+  { a: "CA", n: "California", r: "West", p: "L", ind: ["Technology", "Entertainment & agriculture"], pri: ["Climate action", "Housing affordability"] },
+  { a: "CO", n: "Colorado", r: "West", p: "M", ind: ["Aerospace", "Outdoor recreation"], pri: ["Public lands", "Wildfire resilience"] },
+  { a: "CT", n: "Connecticut", r: "Northeast", p: "M", ind: ["Insurance & finance", "Defense manufacturing"], pri: ["Pension stability", "Transit modernization"] },
+  { a: "DE", n: "Delaware", r: "South", p: "S", ind: ["Corporate services", "Chemicals"], pri: ["Coastal resilience", "Small-business law"] },
+  { a: "FL", n: "Florida", r: "South", p: "L", ind: ["Tourism", "Aerospace & agriculture"], pri: ["Hurricane recovery", "Senior healthcare"] },
+  { a: "GA", n: "Georgia", r: "South", p: "L", ind: ["Logistics & film", "Agriculture"], pri: ["Port expansion", "Urban-rural divide"] },
+  { a: "HI", n: "Hawaii", r: "West", p: "S", ind: ["Tourism", "Defense"], pri: ["Shipping costs", "Native land issues"] },
+  { a: "ID", n: "Idaho", r: "West", p: "S", ind: ["Agriculture", "Tech manufacturing"], pri: ["Water management", "Growth planning"] },
+  { a: "IL", n: "Illinois", r: "Midwest", p: "L", ind: ["Finance & freight", "Corn & soy"], pri: ["Pension reform", "Rail infrastructure"] },
+  { a: "IN", n: "Indiana", r: "Midwest", p: "M", ind: ["Manufacturing", "Pharma & agriculture"], pri: ["Factory jobs", "Vocational education"] },
+  { a: "IA", n: "Iowa", r: "Midwest", p: "M", ind: ["Corn & ethanol", "Insurance"], pri: ["Biofuel standards", "Farm exports"] },
+  { a: "KS", n: "Kansas", r: "Midwest", p: "M", ind: ["Wheat & beef", "Aviation"], pri: ["Crop insurance", "Rural hospitals"] },
+  { a: "KY", n: "Kentucky", r: "South", p: "M", ind: ["Auto & bourbon", "Coal & logistics"], pri: ["Coal transition", "Opioid recovery"] },
+  { a: "LA", n: "Louisiana", r: "South", p: "M", ind: ["Petrochemicals", "Ports & seafood"], pri: ["Coastal restoration", "Flood insurance"] },
+  { a: "ME", n: "Maine", r: "Northeast", p: "S", ind: ["Lobster & forestry", "Tourism"], pri: ["Fishing regulations", "Aging population"] },
+  { a: "MD", n: "Maryland", r: "South", p: "M", ind: ["Biotech & cyber", "Federal services"], pri: ["Chesapeake cleanup", "Transit funding"] },
+  { a: "MA", n: "Massachusetts", r: "Northeast", p: "M", ind: ["Biotech & education", "Finance"], pri: ["Research funding", "Housing costs"] },
+  { a: "MI", n: "Michigan", r: "Midwest", p: "L", ind: ["Auto manufacturing", "Great Lakes shipping"], pri: ["EV transition", "Water quality"] },
+  { a: "MN", n: "Minnesota", r: "Midwest", p: "M", ind: ["Medical devices", "Agriculture & iron"], pri: ["Healthcare access", "Mining permits"] },
+  { a: "MS", n: "Mississippi", r: "South", p: "M", ind: ["Agriculture", "Shipbuilding"], pri: ["Poverty reduction", "Delta infrastructure"] },
+  { a: "MO", n: "Missouri", r: "Midwest", p: "M", ind: ["Agriculture", "Aerospace & biotech"], pri: ["River commerce", "Rural broadband"] },
+  { a: "MT", n: "Montana", r: "West", p: "S", ind: ["Cattle & wheat", "Mining & tourism"], pri: ["Public lands access", "Rail shipping rates"] },
+  { a: "NE", n: "Nebraska", r: "Midwest", p: "S", ind: ["Corn & cattle", "Insurance"], pri: ["Water rights", "Ag trade deals"] },
+  { a: "NV", n: "Nevada", r: "West", p: "M", ind: ["Gaming & tourism", "Mining & logistics"], pri: ["Water scarcity", "Economic diversification"] },
+  { a: "NH", n: "New Hampshire", r: "Northeast", p: "S", ind: ["Advanced manufacturing", "Tourism"], pri: ["No-tax tradition", "Opioid recovery"] },
+  { a: "NJ", n: "New Jersey", r: "Northeast", p: "M", ind: ["Pharma", "Ports & finance"], pri: ["Transit tunnels", "Property taxes"] },
+  { a: "NM", n: "New Mexico", r: "West", p: "M", ind: ["Oil & gas", "National labs"], pri: ["Education funding", "Tribal partnerships"] },
+  { a: "NY", n: "New York", r: "Northeast", p: "L", ind: ["Finance & media", "Upstate agriculture"], pri: ["Infrastructure repair", "Housing supply"] },
+  { a: "NC", n: "North Carolina", r: "South", p: "L", ind: ["Banking & biotech", "Agriculture"], pri: ["Research Triangle growth", "Hurricane resilience"] },
+  { a: "ND", n: "North Dakota", r: "Midwest", p: "S", ind: ["Oil (Bakken)", "Wheat & drones"], pri: ["Pipeline policy", "Flood control"] },
+  { a: "OH", n: "Ohio", r: "Midwest", p: "L", ind: ["Manufacturing", "Healthcare & logistics"], pri: ["Chip plants", "Rust-belt revival"] },
+  { a: "OK", n: "Oklahoma", r: "South", p: "M", ind: ["Oil & gas", "Aerospace & cattle"], pri: ["Energy jobs", "Tribal relations"] },
+  { a: "OR", n: "Oregon", r: "West", p: "M", ind: ["Timber & tech", "Wine & footwear"], pri: ["Forest management", "Homelessness"] },
+  { a: "PA", n: "Pennsylvania", r: "Northeast", p: "L", ind: ["Steel & natural gas", "Healthcare & agriculture"], pri: ["Energy jobs vs. climate", "Aging infrastructure"] },
+  { a: "RI", n: "Rhode Island", r: "Northeast", p: "S", ind: ["Maritime & defense", "Healthcare"], pri: ["Offshore wind", "Coastal economy"] },
+  { a: "SC", n: "South Carolina", r: "South", p: "M", ind: ["Auto & aerospace", "Ports & tourism"], pri: ["Port deepening", "Manufacturing recruitment"] },
+  { a: "SD", n: "South Dakota", r: "Midwest", p: "S", ind: ["Agriculture", "Financial services"], pri: ["Ag exports", "Missouri River management"] },
+  { a: "TN", n: "Tennessee", r: "South", p: "M", ind: ["Music & healthcare", "Auto manufacturing"], pri: ["No income tax", "TVA energy"] },
+  { a: "TX", n: "Texas", r: "South", p: "L", ind: ["Oil & gas", "Tech & aerospace"], pri: ["Grid reliability", "Border policy"] },
+  { a: "UT", n: "Utah", r: "West", p: "M", ind: ["Tech (Silicon Slopes)", "Mining & tourism"], pri: ["Public lands", "Great Salt Lake"] },
+  { a: "VT", n: "Vermont", r: "Northeast", p: "S", ind: ["Dairy & maple", "Tourism"], pri: ["Small farm survival", "Rural healthcare"] },
+  { a: "VA", n: "Virginia", r: "South", p: "M", ind: ["Defense & federal IT", "Data centers"], pri: ["Military communities", "Data center energy"] },
+  { a: "WA", n: "Washington", r: "West", p: "M", ind: ["Aerospace & software", "Apples & ports"], pri: ["Trade with Asia", "Salmon & dams"] },
+  { a: "WV", n: "West Virginia", r: "South", p: "S", ind: ["Coal & natural gas", "Chemicals"], pri: ["Coal transition", "Opioid recovery"] },
+  { a: "WI", n: "Wisconsin", r: "Midwest", p: "M", ind: ["Dairy & cheese", "Paper & machinery"], pri: ["Dairy prices", "Manufacturing jobs"] },
+  { a: "WY", n: "Wyoming", r: "West", p: "S", ind: ["Coal & gas", "Cattle & tourism"], pri: ["Mineral royalties", "Federal land use"] },
+];
+const REGIONS = ["Northeast", "Midwest", "South", "West"];
+const POP_LABEL = { L: "Large state", M: "Mid-size state", S: "Small state" };
+
+/* ---------- Topics & difficulty multipliers ---------- */
+const TOPICS = [
+  { name: "Infrastructure & Transportation", mult: 1.0 },
+  { name: "Agriculture & Rural Affairs", mult: 1.0 },
+  { name: "Veterans & Public Service", mult: 1.0 },
+  { name: "Education & Workforce", mult: 1.5 },
+  { name: "Technology & Innovation", mult: 1.5 },
+  { name: "Housing", mult: 1.5 },
+  { name: "Energy & Climate", mult: 2.0 },
+  { name: "Healthcare", mult: 2.0 },
+  { name: "Trade & the Economy", mult: 2.0 },
+  { name: "Immigration", mult: 2.5 },
+  { name: "Taxation & the Federal Budget", mult: 2.5 },
+  { name: "Civil Rights & Justice", mult: 3.0 },
+  { name: "Guns & Public Safety", mult: 3.0 },
+];
+
+/* ---------- Storage helpers ---------- */
+const keyFor = (code) => `mcongress:session:${code}`;
+
+async function loadSession(code) {
+  try {
+    const res = await store.get(keyFor(code), true);
+    return res ? JSON.parse(res.value) : null;
+  } catch (e) {
+    return null;
+  }
+}
+async function saveSession(s) {
+  try {
+    await store.set(keyFor(s.code), JSON.stringify(s), true);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+/* read-latest, apply, save — reduces clobbering between classmates */
+async function mutateSession(code, fn) {
+  const latest = (await loadSession(code)) || null;
+  if (!latest) return null;
+  const next = fn(latest);
+  if (!next) return latest;
+  await saveSession(next);
+  return next;
+}
+
+const uid = () => Math.random().toString(36).slice(2, 10);
+const makeCode = () => {
+  const letters = "ABCDEFGHJKMNPQRSTUVWXYZ";
+  return Array.from({ length: 4 }, () => letters[Math.floor(Math.random() * letters.length)]).join("");
+};
+
+/* ---------- Scoring ---------- */
+function tallyBill(bill, session) {
+  const delegates = Object.keys(session.delegates);
+  const eligible = delegates.length;
+  const autoYea = new Set([bill.sponsorId, ...(bill.coSponsors || [])]);
+  const yeaVoters = Object.entries(bill.votes || {})
+    .filter(([id, v]) => v === "yea" && !autoYea.has(id))
+    .map(([id]) => id);
+  const nays = Object.values(bill.votes || {}).filter((v) => v === "nay").length;
+  const yeas = autoYea.size + yeaVoters.length;
+  const topic = TOPICS.find((t) => t.name === bill.topic) || { mult: 1 };
+  const yeaStates = [...autoYea, ...yeaVoters]
+    .map((id) => session.delegates[id]?.state)
+    .filter(Boolean)
+    .map((ab) => STATES.find((s) => s.a === ab))
+    .filter(Boolean);
+  const regions = new Set(yeaStates.map((s) => s.r));
+  const passed = yeas > eligible / 2;
+  const base = yeas * 10 * topic.mult;
+  const bridge = base * 0.25 * Math.max(0, regions.size - 1);
+  const total = Math.round(base + bridge);
+  return { yeas, nays, eligible, passed, regions: regions.size, mult: topic.mult, base: Math.round(base), bridge: Math.round(bridge), total, yeaVoters, autoYea: [...autoYea] };
+}
+
+function computeScores(session) {
+  const scores = {};
+  Object.keys(session.delegates).forEach((id) => (scores[id] = { total: 0, sponsored: 0, coSponsored: 0, dividends: 0 }));
+  (session.bills || []).forEach((b) => {
+    if (b.status !== "passed" || !b.result) return;
+    const r = b.result;
+    if (scores[b.sponsorId]) {
+      scores[b.sponsorId].total += r.total;
+      scores[b.sponsorId].sponsored += r.total;
+    }
+    (b.coSponsors || []).forEach((id) => {
+      if (!scores[id]) return;
+      const pts = Math.round(r.total * 0.4);
+      scores[id].total += pts;
+      scores[id].coSponsored += pts;
+    });
+    (r.yeaVoters || []).forEach((id) => {
+      if (!scores[id]) return;
+      const pts = Math.round(10 * r.mult);
+      scores[id].total += pts;
+      scores[id].dividends += pts;
+    });
+  });
+  return scores;
+}
+
+function yeasSpent(session, delegateId) {
+  let n = 0;
+  (session.bills || []).forEach((b) => {
+    const live = ["floor", "voting", "passed"].includes(b.status);
+    if (!live) return;
+    if ((b.coSponsors || []).includes(delegateId)) n += 1;
+    else if (["voting", "passed"].includes(b.status) && b.votes?.[delegateId] === "yea") n += 1;
+  });
+  return n;
+}
+
+/* ---------- Tiny UI atoms ---------- */
+const Seal = ({ size = 44, regions = 0 }) => (
+  <svg width={size} height={size} viewBox="0 0 44 44" aria-hidden="true">
+    <circle cx="22" cy="22" r="20" fill="none" stroke="var(--brass)" strokeWidth="1.5" />
+    <circle cx="22" cy="22" r="15.5" fill="none" stroke="var(--brass)" strokeWidth="0.75" strokeDasharray="2 2" />
+    {[0, 1, 2, 3].map((i) => {
+      const ang = (i * Math.PI) / 2 - Math.PI / 4;
+      const lit = i < regions;
+      return (
+        <circle key={i} cx={22 + 10 * Math.cos(ang)} cy={22 + 10 * Math.sin(ang)} r="3.2" fill={lit ? "var(--brass)" : "none"} stroke="var(--brass)" strokeWidth="1" />
+      );
+    })}
+    <circle cx="22" cy="22" r="2" fill="var(--brass)" />
+  </svg>
+);
+
+const DomeSVG = () => (
+  <svg viewBox="0 0 640 300" className="mc-dome" preserveAspectRatio="xMidYMax meet" aria-label="Engraving of the United States Capitol dome">
+    <g fill="none" stroke="var(--ink)" strokeWidth="1.4" opacity="0.85">
+      <line x1="320" y1="22" x2="320" y2="48" />
+      <circle cx="320" cy="18" r="4" />
+      <path d="M280 95 Q320 40 360 95" />
+      <path d="M290 95 Q320 52 350 95" />
+      <line x1="272" y1="95" x2="368" y2="95" />
+      {[278, 292, 306, 320, 334, 348, 362].map((x) => (
+        <line key={x} x1={x} y1="95" x2={x} y2="125" />
+      ))}
+      <line x1="266" y1="125" x2="374" y2="125" />
+      <path d="M236 196 Q320 96 404 196" />
+      <path d="M250 196 Q320 110 390 196" />
+      <line x1="228" y1="196" x2="412" y2="196" />
+      {[238, 258, 278, 298, 318, 338, 358, 378, 398].map((x) => (
+        <line key={x} x1={x} y1="196" x2={x} y2="232" />
+      ))}
+      <line x1="218" y1="232" x2="422" y2="232" />
+      <rect x="120" y="240" width="400" height="42" />
+      {[140, 170, 200, 230, 260, 290, 320, 350, 380, 410, 440, 470, 500].map((x) => (
+        <line key={x} x1={x} y1="240" x2={x} y2="282" />
+      ))}
+      <line x1="60" y1="282" x2="580" y2="282" strokeWidth="2" />
+    </g>
+  </svg>
+);
+
+const Hero = ({ children }) => {
+  const [imgOk, setImgOk] = useState(true);
+  return (
+    <div className="mc-hero">
+      {imgOk ? (
+        <img
+          src={CAPITOL_IMG}
+          alt="West front of the United States Capitol (public domain, U.S. federal government photograph)"
+          className="mc-hero-img"
+          onError={() => setImgOk(false)}
+        />
+      ) : (
+        <DomeSVG />
+      )}
+      <div className="mc-hero-scrim" />
+      <div className="mc-hero-content">{children}</div>
+    </div>
+  );
+};
+
+const Btn = ({ children, kind = "primary", ...props }) => (
+  <button className={`mc-btn mc-btn-${kind}`} {...props}>{children}</button>
+);
+
+const Field = ({ label, hint, children }) => (
+  <label className="mc-field">
+    <span className="mc-field-label">{label}</span>
+    {children}
+    {hint && <span className="mc-field-hint">{hint}</span>}
+  </label>
+);
+
+const StatusTag = ({ status }) => {
+  const map = {
+    floor: ["ON THE FLOOR", "floor"],
+    voting: ["VOTING OPEN", "voting"],
+    passed: ["PASSED", "passed"],
+    failed: ["FAILED", "failed"],
+  };
+  const [label, cls] = map[status] || [status, "floor"];
+  return <span className={`mc-tag mc-tag-${cls}`}>{label}</span>;
+};
+
+const StateCard = ({ abbr, compact }) => {
+  const s = STATES.find((x) => x.a === abbr);
+  if (!s) return null;
+  if (compact)
+    return (
+      <span className="mc-state-chip" title={`${s.n} · ${s.r}`}>
+        {s.a}
+      </span>
+    );
+  return (
+    <div className="mc-state-card">
+      <div className="mc-state-head">
+        <span className="mc-state-abbr">{s.a}</span>
+        <div>
+          <div className="mc-state-name">{s.n}</div>
+          <div className="mc-state-meta">{s.r} · {POP_LABEL[s.p]}</div>
+        </div>
+      </div>
+      <div className="mc-state-row"><span>Economy</span><em>{s.ind.join(" · ")}</em></div>
+      <div className="mc-state-row"><span>Priorities</span><em>{s.pri.join(" · ")}</em></div>
+    </div>
+  );
+};
+
+/* ---------- Bill document ---------- */
+function BillDoc({ bill, session, me, isFacilitator, onCoSponsor, onVote, onOpenVoting, onCloseVoting, myYeasLeft }) {
+  const tally = bill.result || tallyBill(bill, session);
+  const sponsor = session.delegates[bill.sponsorId];
+  const topic = TOPICS.find((t) => t.name === bill.topic);
+  const isSponsor = me && bill.sponsorId === me;
+  const isCoSponsor = me && (bill.coSponsors || []).includes(me);
+  const myVote = me ? bill.votes?.[me] : null;
+  const closed = ["passed", "failed"].includes(bill.status);
+
+  return (
+    <article className={`mc-bill ${closed ? "mc-bill-closed" : ""}`}>
+      <header className="mc-bill-head">
+        <div>
+          <div className="mc-bill-number">H.R. {bill.number} · {session.code} MODEL CONGRESS</div>
+          <h3 className="mc-bill-title">{bill.title}</h3>
+          <div className="mc-bill-enact">Be it enacted by the Delegates of the Model Congress assembled,</div>
+        </div>
+        <div className="mc-bill-headright">
+          <StatusTag status={bill.status} />
+          <div className="mc-bill-mult" title="Difficulty multiplier">×{topic ? topic.mult.toFixed(1) : "1.0"}</div>
+        </div>
+      </header>
+
+      <div className="mc-bill-meta">
+        <span>Sponsor: <strong>{sponsor ? `${sponsor.name} (${sponsor.state})` : "—"}</strong></span>
+        <span>Topic: <strong>{bill.topic}</strong></span>
+        <span>
+          Co-sponsors:{" "}
+          {(bill.coSponsors || []).length === 0
+            ? <em>none yet</em>
+            : (bill.coSponsors || []).map((id) => <StateCard key={id} abbr={session.delegates[id]?.state} compact />)}
+        </span>
+      </div>
+
+      <section className="mc-bill-section">
+        <div className="mc-bill-sec-label">§1. Summary</div>
+        <p>{bill.summary}</p>
+      </section>
+      <section className="mc-bill-section">
+        <div className="mc-bill-sec-label">§2. Key provisions</div>
+        <p style={{ whiteSpace: "pre-wrap" }}>{bill.provisions}</p>
+      </section>
+      <section className="mc-bill-section">
+        <div className="mc-bill-sec-label">§3. Statement of common ground</div>
+        <p style={{ whiteSpace: "pre-wrap" }}>{bill.commonGround}</p>
+      </section>
+
+      {closed && bill.result && (
+        <div className={`mc-result ${bill.status === "passed" ? "mc-result-pass" : "mc-result-fail"}`}>
+          <Seal size={48} regions={bill.result.regions} />
+          <div className="mc-result-body">
+            <div className="mc-result-line">
+              <strong>{bill.status === "passed" ? "PASSED" : "FAILED"}</strong> — {bill.result.yeas} yea / {bill.result.nays} nay of {bill.result.eligible} delegates · {bill.result.regions} region{bill.result.regions !== 1 ? "s" : ""} in coalition
+            </div>
+            {bill.status === "passed" && (
+              <div className="mc-result-math">
+                {bill.result.yeas} yeas × 10 × {bill.result.mult} = {bill.result.base} pts
+                {bill.result.bridge > 0 && <> &nbsp;+&nbsp; bridge bonus {bill.result.bridge} pts</>}
+                &nbsp;=&nbsp; <strong>{bill.result.total} pts</strong>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      <footer className="mc-bill-actions">
+        {/* delegate actions */}
+        {me && bill.status === "floor" && !isSponsor && !isCoSponsor && (
+          <Btn kind="outline" disabled={myYeasLeft <= 0} onClick={() => onCoSponsor(bill.id)}>
+            Co-sponsor (costs 1 yea)
+          </Btn>
+        )}
+        {me && isCoSponsor && !closed && <span className="mc-note">You are a co-sponsor — your yea is committed.</span>}
+        {me && isSponsor && !closed && <span className="mc-note">You sponsored this bill.</span>}
+        {me && bill.status === "voting" && !isSponsor && !isCoSponsor && (
+          <div className="mc-votebar">
+            <Btn kind={myVote === "yea" ? "primary" : "outline"} disabled={myVote !== "yea" && myYeasLeft <= 0} onClick={() => onVote(bill.id, "yea")}>
+              Yea {myVote !== "yea" && myYeasLeft <= 0 ? "(none left)" : ""}
+            </Btn>
+            <Btn kind={myVote === "nay" ? "danger" : "outline"} onClick={() => onVote(bill.id, "nay")}>Nay</Btn>
+            <Btn kind={myVote === "abstain" ? "muted" : "outline"} onClick={() => onVote(bill.id, "abstain")}>Abstain</Btn>
+            {myVote && <span className="mc-note">Your vote: {myVote.toUpperCase()} (you can change it until voting closes)</span>}
+          </div>
+        )}
+        {/* facilitator actions */}
+        {isFacilitator && bill.status === "floor" && <Btn onClick={() => onOpenVoting(bill.id)}>Open voting</Btn>}
+        {isFacilitator && bill.status === "voting" && (
+          <>
+            <span className="mc-note">{Object.keys(bill.votes || {}).length} vote(s) cast so far</span>
+            <Btn kind="danger" onClick={() => onCloseVoting(bill.id)}>Close voting & tally</Btn>
+          </>
+        )}
+      </footer>
+    </article>
+  );
+}
+
+/* ---------- Leaderboard ---------- */
+function Leaderboard({ session }) {
+  const scores = computeScores(session);
+  const rows = Object.entries(session.delegates)
+    .map(([id, d]) => ({ id, ...d, ...scores[id] }))
+    .sort((a, b) => b.total - a.total);
+  return (
+    <div className="mc-panel">
+      <h3 className="mc-panel-title">Standings</h3>
+      {rows.length === 0 && <p className="mc-empty">No delegates have joined yet.</p>}
+      <table className="mc-table">
+        <thead>
+          <tr><th>#</th><th>Delegate</th><th>State</th><th>Sponsored</th><th>Co-sponsored</th><th>Coalition dividends</th><th>Total</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={r.id}>
+              <td className="mc-mono">{i + 1}</td>
+              <td>{r.name}</td>
+              <td><StateCard abbr={r.state} compact /> {STATES.find((s) => s.a === r.state)?.n}</td>
+              <td className="mc-mono">{r.sponsored}</td>
+              <td className="mc-mono">{r.coSponsored}</td>
+              <td className="mc-mono">{r.dividends}</td>
+              <td className="mc-mono mc-strong">{r.total}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/* ---------- Rules ---------- */
+function Rules({ session }) {
+  const yb = session?.settings?.yeaBudget ?? 5;
+  return (
+    <div className="mc-rules">
+      <div className="mc-rule">
+        <div className="mc-rule-sec">§1</div>
+        <h4>Represent your state</h4>
+        <p>Each delegate is assigned a state with its own economy, region, and priorities. Every bill you write and every vote you cast should be defensible from your state's point of view.</p>
+      </div>
+      <div className="mc-rule">
+        <div className="mc-rule-sec">§2</div>
+        <h4>Yeas are scarce</h4>
+        <p>You get only <strong>{yb} yea votes</strong> for the whole session — co-sponsoring a bill spends one too. Nays and abstentions are free. Sponsors must genuinely serve other states' interests to earn those scarce endorsements. Yeas spent on bills that fail are refunded.</p>
+      </div>
+      <div className="mc-rule">
+        <div className="mc-rule-sec">§3</div>
+        <h4>Win by agreement</h4>
+        <p>A passed bill scores <em>yeas × 10 × difficulty multiplier</em>, plus a <strong>bridge bonus of +25% for each additional region</strong> in the yea coalition. Sponsors earn the full score, co-sponsors earn 40%, and every yea voter earns a small coalition dividend. The hardest topics pay the most — if you can build the coalition.</p>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================
+   MAIN APP
+   ============================================================ */
+function ModelCongress() {
+  const [view, setView] = useState("landing"); // landing | create | join | room
+  const [role, setRole] = useState(null); // 'facilitator' | 'delegate'
+  const [session, setSession] = useState(null);
+  const [meId, setMeId] = useState(null);
+  const [tab, setTab] = useState("floor"); // floor | draft | roster | standings | rules
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const codeRef = useRef(null);
+
+  /* form state */
+  const [joinCode, setJoinCode] = useState("");
+  const [joinName, setJoinName] = useState("");
+  const [yeaBudget, setYeaBudget] = useState(5);
+  const [draft, setDraft] = useState({ title: "", topic: TOPICS[0].name, summary: "", provisions: "", commonGround: "" });
+
+  /* polling */
+  const refresh = useCallback(async () => {
+    if (!codeRef.current) return;
+    const s = await loadSession(codeRef.current);
+    if (s) setSession(s);
+  }, []);
+  useEffect(() => {
+    if (view !== "room") return;
+    const t = setInterval(refresh, 4000);
+    return () => clearInterval(t);
+  }, [view, refresh]);
+
+  /* ---------- actions ---------- */
+  async function createSession() {
+    setBusy(true); setError("");
+    const code = makeCode();
+    const s = {
+      code,
+      createdAt: Date.now(),
+      settings: { yeaBudget: Number(yeaBudget) || 5 },
+      delegates: {},
+      bills: [],
+      nextBillNumber: 1,
+    };
+    const ok = await saveSession(s);
+    setBusy(false);
+    if (!ok) { setError("Couldn't save the session. Try again."); return; }
+    codeRef.current = code;
+    setSession(s); setRole("facilitator"); setMeId(null); setView("room"); setTab("roster");
+  }
+
+  async function joinSession() {
+    setBusy(true); setError("");
+    const code = joinCode.trim().toUpperCase();
+    const name = joinName.trim();
+    if (!code || !name) { setError("Enter both a session code and your name."); setBusy(false); return; }
+    const s = await loadSession(code);
+    if (!s) { setError("No session found with that code. Check with your facilitator."); setBusy(false); return; }
+    /* rejoin by name */
+    const existing = Object.entries(s.delegates).find(([, d]) => d.name.toLowerCase() === name.toLowerCase());
+    if (existing) {
+      codeRef.current = code;
+      setSession(s); setMeId(existing[0]); setRole("delegate"); setView("room"); setTab("floor"); setBusy(false);
+      return;
+    }
+    /* assign a random unclaimed state */
+    const taken = new Set(Object.values(s.delegates).map((d) => d.state));
+    const open = STATES.filter((st) => !taken.has(st.a));
+    if (open.length === 0) { setError("All 50 states are taken in this session."); setBusy(false); return; }
+    const pick = open[Math.floor(Math.random() * open.length)];
+    const id = uid();
+    const next = await mutateSession(code, (latest) => {
+      const t2 = new Set(Object.values(latest.delegates).map((d) => d.state));
+      const open2 = STATES.filter((st) => !t2.has(st.a));
+      const p2 = open2.find((st) => st.a === pick.a) || open2[0];
+      if (!p2) return null;
+      return { ...latest, delegates: { ...latest.delegates, [id]: { name, state: p2.a, joinedAt: Date.now() } } };
+    });
+    setBusy(false);
+    if (!next || !next.delegates[id]) { setError("Couldn't join — try again."); return; }
+    codeRef.current = code;
+    setSession(next); setMeId(id); setRole("delegate"); setView("room"); setTab("floor");
+  }
+
+  async function rejoinFacilitator() {
+    setBusy(true); setError("");
+    const code = joinCode.trim().toUpperCase();
+    const s = await loadSession(code);
+    setBusy(false);
+    if (!s) { setError("No session found with that code."); return; }
+    codeRef.current = code;
+    setSession(s); setRole("facilitator"); setMeId(null); setView("room"); setTab("roster");
+  }
+
+  async function submitBill() {
+    setError("");
+    const d = draft;
+    if (!d.title.trim() || !d.summary.trim() || !d.provisions.trim() || !d.commonGround.trim()) {
+      setError("Complete every section — including the statement of common ground. That section is the whole game.");
+      return;
+    }
+    setBusy(true);
+    const next = await mutateSession(codeRef.current, (latest) => {
+      const bill = {
+        id: uid(),
+        number: latest.nextBillNumber || 1,
+        title: d.title.trim(),
+        topic: d.topic,
+        summary: d.summary.trim(),
+        provisions: d.provisions.trim(),
+        commonGround: d.commonGround.trim(),
+        sponsorId: meId,
+        coSponsors: [],
+        votes: {},
+        status: "floor",
+        createdAt: Date.now(),
+      };
+      return { ...latest, bills: [...(latest.bills || []), bill], nextBillNumber: (latest.nextBillNumber || 1) + 1 };
+    });
+    setBusy(false);
+    if (next) {
+      setSession(next);
+      setDraft({ title: "", topic: TOPICS[0].name, summary: "", provisions: "", commonGround: "" });
+      setTab("floor");
+    }
+  }
+
+  async function coSponsor(billId) {
+    const next = await mutateSession(codeRef.current, (latest) => {
+      const spent = yeasSpent(latest, meId);
+      if (spent >= (latest.settings?.yeaBudget ?? 5)) return null;
+      return {
+        ...latest,
+        bills: latest.bills.map((b) =>
+          b.id === billId && b.status === "floor" && b.sponsorId !== meId && !(b.coSponsors || []).includes(meId)
+            ? { ...b, coSponsors: [...(b.coSponsors || []), meId] }
+            : b
+        ),
+      };
+    });
+    if (next) setSession(next);
+  }
+
+  async function castVote(billId, vote) {
+    const next = await mutateSession(codeRef.current, (latest) => {
+      const bill = latest.bills.find((b) => b.id === billId);
+      if (!bill || bill.status !== "voting") return null;
+      const current = bill.votes?.[meId];
+      if (vote === "yea" && current !== "yea") {
+        const spent = yeasSpent(latest, meId);
+        if (spent >= (latest.settings?.yeaBudget ?? 5)) return null;
+      }
+      return {
+        ...latest,
+        bills: latest.bills.map((b) => (b.id === billId ? { ...b, votes: { ...(b.votes || {}), [meId]: vote } } : b)),
+      };
+    });
+    if (next) setSession(next);
+  }
+
+  async function openVoting(billId) {
+    const next = await mutateSession(codeRef.current, (latest) => ({
+      ...latest,
+      bills: latest.bills.map((b) => (b.id === billId && b.status === "floor" ? { ...b, status: "voting" } : b)),
+    }));
+    if (next) setSession(next);
+  }
+
+  async function closeVoting(billId) {
+    const next = await mutateSession(codeRef.current, (latest) => ({
+      ...latest,
+      bills: latest.bills.map((b) => {
+        if (b.id !== billId || b.status !== "voting") return b;
+        const result = tallyBill(b, latest);
+        return { ...b, status: result.passed ? "passed" : "failed", result, closedAt: Date.now() };
+      }),
+    }));
+    if (next) setSession(next);
+  }
+
+  /* ---------- derived ---------- */
+  const myYeasLeft = session && meId ? (session.settings?.yeaBudget ?? 5) - yeasSpent(session, meId) : 0;
+  const myState = session && meId ? session.delegates[meId]?.state : null;
+  const bills = (session?.bills || []).slice().sort((a, b) => {
+    const order = { voting: 0, floor: 1, passed: 2, failed: 3 };
+    return (order[a.status] ?? 9) - (order[b.status] ?? 9) || b.createdAt - a.createdAt;
+  });
+
+  /* ============ RENDER ============ */
+  return (
+    <div className="mc-root">
+      {view === "landing" && (
+        <>
+          <Hero>
+            <div className="mc-eyebrow">A new model for academic competition</div>
+            <h1 className="mc-wordmark">Model Congress</h1>
+            <p className="mc-thesis">Debate rewards defeating your opponent. This game rewards <em>understanding</em> them. Represent a state. Write bills that serve interests beyond your own. The widest coalition wins.</p>
+            <div className="mc-hero-cta">
+              <Btn onClick={() => setView("create")}>Convene a session</Btn>
+              <Btn kind="outline-light" onClick={() => { setError(""); setView("join"); }}>Join as a delegate</Btn>
+            </div>
+          </Hero>
+          <main className="mc-main">
+            <Rules session={null} />
+            <div className="mc-credit">Capitol photograph: public domain, work of the U.S. federal government (via Wikimedia Commons). {STORAGE_NOTE}</div>
+          </main>
+        </>
+      )}
+
+      {view === "create" && (
+        <main className="mc-main mc-narrow">
+          <button className="mc-back" onClick={() => setView("landing")}>← Back</button>
+          <h2 className="mc-h2">Convene a session</h2>
+          <p className="mc-lede">You'll act as <strong>Presiding Officer</strong> — opening and closing votes, watching the roster, and keeping the floor moving. Share the 4-letter code with your students.</p>
+          <ModeNote />
+          <Field label="Yea budget per delegate" hint="How many yea votes (including co-sponsorships) each delegate may spend across the whole session. Fewer yeas = harder bargaining. 5 works well for a class period with 6–10 bills.">
+            <input className="mc-input" type="number" min="1" max="20" value={yeaBudget} onChange={(e) => setYeaBudget(e.target.value)} />
+          </Field>
+          {error && <div className="mc-error">{error}</div>}
+          <Btn onClick={createSession} disabled={busy}>{busy ? "Convening…" : "Create session"}</Btn>
+        </main>
+      )}
+
+      {view === "join" && (
+        <main className="mc-main mc-narrow">
+          <button className="mc-back" onClick={() => setView("landing")}>← Back</button>
+          <h2 className="mc-h2">Join the chamber</h2>
+          <p className="mc-lede">Enter the session code from your facilitator. You'll be assigned a state at random — that state's interests are now yours to champion. (Already joined? Enter the same name to pick up where you left off.)</p>
+          <ModeNote />
+          <Field label="Session code">
+            <input className="mc-input mc-mono" maxLength={4} placeholder="e.g. KWRT" value={joinCode} onChange={(e) => setJoinCode(e.target.value.toUpperCase())} />
+          </Field>
+          <Field label="Your name">
+            <input className="mc-input" placeholder="First name & last initial" value={joinName} onChange={(e) => setJoinName(e.target.value)} />
+          </Field>
+          {error && <div className="mc-error">{error}</div>}
+          <div className="mc-row">
+            <Btn onClick={joinSession} disabled={busy}>{busy ? "Joining…" : "Take my seat"}</Btn>
+            <Btn kind="muted" onClick={rejoinFacilitator} disabled={busy}>Rejoin as facilitator</Btn>
+          </div>
+        </main>
+      )}
+
+      {view === "room" && session && (
+        <>
+          <header className="mc-chamberbar">
+            <div className="mc-chamberbar-left">
+              <span className="mc-chamber-word">Model Congress</span>
+              <span className="mc-chamber-code mc-mono">SESSION {session.code}</span>
+            </div>
+            <div className="mc-chamberbar-right">
+              {role === "delegate" && myState && (
+                <span className="mc-yea-meter" title="Yea votes remaining (co-sponsorships count)">
+                  <StateCard abbr={myState} compact />
+                  <span className="mc-yea-pips">
+                    {Array.from({ length: session.settings?.yeaBudget ?? 5 }).map((_, i) => (
+                      <i key={i} className={i < myYeasLeft ? "lit" : ""} />
+                    ))}
+                  </span>
+                  <span className="mc-yea-count mc-mono">{myYeasLeft} yea{myYeasLeft !== 1 ? "s" : ""} left</span>
+                </span>
+              )}
+              {role === "facilitator" && <span className="mc-tag mc-tag-floor">PRESIDING OFFICER</span>}
+              <button className="mc-leave" onClick={() => { codeRef.current = null; setSession(null); setView("landing"); }}>Leave</button>
+            </div>
+          </header>
+
+          <nav className="mc-tabs">
+            {[
+              ["floor", "The Floor"],
+              ...(role === "delegate" ? [["draft", "Draft a Bill"]] : []),
+              ["roster", "Roster"],
+              ["standings", "Standings"],
+              ["rules", "Rules"],
+            ].map(([k, label]) => (
+              <button key={k} className={`mc-tab ${tab === k ? "on" : ""}`} onClick={() => setTab(k)}>{label}</button>
+            ))}
+          </nav>
+
+          <main className="mc-main">
+            {tab === "floor" && (
+              <>
+                {role === "delegate" && myState && <div className="mc-mystate"><StateCard abbr={myState} /></div>}
+                {bills.length === 0 && (
+                  <div className="mc-empty-floor">
+                    <Seal size={56} regions={0} />
+                    <p>The floor is empty. {role === "delegate" ? "Draft the first bill — and write a Statement of Common Ground persuasive enough to earn scarce yeas." : "Waiting for delegates to introduce bills."}</p>
+                  </div>
+                )}
+                {bills.map((b) => (
+                  <BillDoc
+                    key={b.id}
+                    bill={b}
+                    session={session}
+                    me={role === "delegate" ? meId : null}
+                    isFacilitator={role === "facilitator"}
+                    onCoSponsor={coSponsor}
+                    onVote={castVote}
+                    onOpenVoting={openVoting}
+                    onCloseVoting={closeVoting}
+                    myYeasLeft={myYeasLeft}
+                  />
+                ))}
+              </>
+            )}
+
+            {tab === "draft" && role === "delegate" && (
+              <div className="mc-narrow">
+                <h2 className="mc-h2">Introduce a bill</h2>
+                <p className="mc-lede">Your bill scores points only if it passes — and it scores more the wider the coalition. The Statement of Common Ground is where you make the case to <em>other</em> states. Name them. Be specific.</p>
+                {myState && <StateCard abbr={myState} />}
+                <Field label="Bill title">
+                  <input className="mc-input" placeholder="e.g. The Rural Broadband & Port Modernization Act" value={draft.title} onChange={(e) => setDraft({ ...draft, title: e.target.value })} />
+                </Field>
+                <Field label="Topic" hint="Harder topics carry higher multipliers — and demand wider bridges.">
+                  <select className="mc-input" value={draft.topic} onChange={(e) => setDraft({ ...draft, topic: e.target.value })}>
+                    {TOPICS.map((t) => (
+                      <option key={t.name} value={t.name}>{t.name} — ×{t.mult.toFixed(1)}</option>
+                    ))}
+                  </select>
+                </Field>
+                <Field label="§1 · Summary" hint="One or two sentences: what does this bill do?">
+                  <textarea className="mc-input" rows={2} value={draft.summary} onChange={(e) => setDraft({ ...draft, summary: e.target.value })} />
+                </Field>
+                <Field label="§2 · Key provisions" hint="2–4 concrete provisions. What does it fund, require, or change?">
+                  <textarea className="mc-input" rows={4} value={draft.provisions} onChange={(e) => setDraft({ ...draft, provisions: e.target.value })} />
+                </Field>
+                <Field label="§3 · Statement of common ground" hint="The heart of the game: name at least three other states (ideally in other regions) and explain, in terms of THEIR economies and priorities, why this bill serves them.">
+                  <textarea className="mc-input" rows={5} value={draft.commonGround} onChange={(e) => setDraft({ ...draft, commonGround: e.target.value })} />
+                </Field>
+                {error && <div className="mc-error">{error}</div>}
+                <Btn onClick={submitBill} disabled={busy}>{busy ? "Filing…" : "Introduce on the floor"}</Btn>
+              </div>
+            )}
+
+            {tab === "roster" && (
+              <div className="mc-panel">
+                <h3 className="mc-panel-title">Delegates seated · {Object.keys(session.delegates).length}</h3>
+                {role === "facilitator" && (
+                  <p className="mc-lede">Students join at this same app with code <strong className="mc-mono">{session.code}</strong>. States are assigned at random as they arrive.</p>
+                )}
+                <div className="mc-roster">
+                  {Object.entries(session.delegates)
+                    .sort((a, b) => a[1].joinedAt - b[1].joinedAt)
+                    .map(([id, d]) => (
+                      <div key={id} className="mc-roster-item">
+                        <StateCard abbr={d.state} compact />
+                        <div>
+                          <div className="mc-roster-name">{d.name}</div>
+                          <div className="mc-roster-state">{STATES.find((s) => s.a === d.state)?.n} · {STATES.find((s) => s.a === d.state)?.r}</div>
+                        </div>
+                        <div className="mc-roster-yeas mc-mono">{(session.settings?.yeaBudget ?? 5) - yeasSpent(session, id)} yeas left</div>
+                      </div>
+                    ))}
+                  {Object.keys(session.delegates).length === 0 && <p className="mc-empty">No delegates yet — share the code.</p>}
+                </div>
+              </div>
+            )}
+
+            {tab === "standings" && <Leaderboard session={session} />}
+            {tab === "rules" && <Rules session={session} />}
+          </main>
+        </>
+      )}
+    </div>
+  );
+}
+
+
+
+ReactDOM.createRoot(document.getElementById("root")).render(<ModelCongress />);
+</script>
+</body>
+</html>
